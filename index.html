@@ -11,7 +11,6 @@
     <meta property="og:type" content="website">
     
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
-    
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 
     <style>
@@ -60,13 +59,17 @@
 
         textarea {
             width: 90%;
+            max-width: 520px;
+            box-sizing: border-box;
             height: 120px;
             border-radius: 20px;
             border: 3px solid white;
             padding: 15px;
             font-size: 16px;
+            color: #2c3e50;
             outline: none;
             box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            resize: vertical;
         }
 
         /* Selector de Sellos */
@@ -79,6 +82,7 @@
             transition: transform 0.2s;
             border: 2px solid transparent;
             border-radius: 50%;
+            user-select: none;
         }
         .sello-btn.selected {
             border-color: var(--rosa);
@@ -124,10 +128,15 @@
             z-index: 5;
         }
 
+        #sobreVisual {
+            position: relative;
+            transition: opacity 0.4s ease;
+        }
+
         #selloEnSobre {
             position: absolute;
             font-size: 25px;
-            left: 60px;
+            left: 35px;
             top: 25px;
         }
 
@@ -150,28 +159,31 @@
         /* Resultado Final */
         #cartaFrame {
             display: none;
+            box-sizing: border-box;
             background: #fffef5;
             width: 90%;
             max-width: 500px;
             margin: 20px auto;
-            padding: 40px 30px; /* Un poco más de padding para la imagen */
+            padding: 40px 30px;
             border-radius: 5px;
             box-shadow: 0 10px 40px rgba(0,0,0,0.1);
             font-family: 'Georgia', serif;
             border-left: 8px solid var(--rosa);
             animation: slideUp 0.8s ease;
-            text-align: left; /* Alineado a la izquierda queda más natural en imagen */
+            text-align: left;
+            color: #2c3e50;
         }
 
         #contenidoTexto {
             font-size: 18px;
             line-height: 1.6;
-            color: #333;
+            color: #2c3e50;
+            word-wrap: break-word;
         }
 
         @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } }
 
-        .copo { position: fixed; top: -10px; color: white; user-select: none; pointer-events: none; z-index: 1; }
+        .copo { position: fixed; top: -10px; color: var(--nieve); user-select: none; pointer-events: none; z-index: 1; }
     </style>
 </head>
 <body>
@@ -231,7 +243,7 @@
         copo.style.transition = `top ${d}s linear`;
         document.body.appendChild(copo);
         setTimeout(() => { copo.style.top = "110vh"; }, 100);
-        setTimeout(() => { copo.remove(); }, d * 1000);
+        setTimeout(() => { copo.remove(); }, d * 1000 + 200);
     }, 350);
 
     function cambiarSello(elemento, emoji) {
@@ -244,9 +256,9 @@
 
     function enviarCarta() {
         const t = document.getElementById("textoCarta").value;
-        if(!t.trim()) return alert("¡Escribe algo primero!");
+        if (!t.trim()) return alert("¡Escribe algo primero!");
 
-        if(navigator.vibrate) navigator.vibrate(100);
+        if (navigator.vibrate) navigator.vibrate(100);
 
         document.getElementById("editor").style.display = "none";
         const pingui = document.getElementById("pinguinoContainer");
@@ -259,7 +271,9 @@
         }, 3500);
 
         setTimeout(() => {
-            document.getElementById("contenidoTexto").innerHTML = t.replace(/\n/g, '<br>');
+            const divTexto = document.getElementById("contenidoTexto");
+            divTexto.textContent = t;
+            divTexto.innerHTML = divTexto.innerHTML.replace(/\n/g, '<br>');
             document.getElementById("cartaFrame").style.display = "block";
             document.getElementById("botonesFinales").style.display = "block";
             document.getElementById("cartaFrame").scrollIntoView({ behavior: 'smooth' });
@@ -278,70 +292,120 @@
                 });
             } catch (err) {}
         } else {
-            window.open(`https://wa.me/?text=Tengo una Pinguicarta para ti: ${t}`);
+            const textoCodificado = encodeURIComponent(`🐧💌 Tengo una PingüiCarta para ti: ${t}`);
+            window.open(`https://wa.me/?text=${textoCodificado}`, '_blank', 'noopener,noreferrer');
         }
     }
 
-    // --- NUEVO: FUNCIÓN PARA DESCARGAR PNG ---
+    // --- DESCARGAR PNG ---
     function descargarPNG() {
-        // Seleccionamos el cuadro de la carta
         const carta = document.getElementById("cartaFrame");
-        
-        // Le tomamos una "foto" usando html2canvas
+        const textoInterior = document.getElementById("contenidoTexto");
+
+        const anchoAnterior = carta.style.width;
+        const margenAnterior = carta.style.margin;
+        const alineacionAnterior = carta.style.textAlign;
+        const colorAnterior = carta.style.color;
+        const colorTextoAnterior = textoInterior.style.color;
+        const tamanoTextoAnterior = textoInterior.style.fontSize;
+
+        carta.style.display = "block";
+        carta.style.width = "400px";
+        carta.style.margin = "0 auto";
+        carta.style.textAlign = "left";
+        carta.style.color = "#2c3e50";
+
+        textoInterior.style.color = "#2c3e50";
+        textoInterior.style.fontSize = "18px";
+
         html2canvas(carta, {
-            scale: 2, // Para que la imagen se vea nítida
-            backgroundColor: "#fffef5" // Mantenemos el color de fondo de la carta
+            scale: 3,
+            useCORS: true,
+            backgroundColor: "#fffef5"
         }).then(canvas => {
-            // Creamos un enlace invisible para forzar la descarga
-            let enlace = document.createElement('a');
+            carta.style.width = anchoAnterior;
+            carta.style.margin = margenAnterior;
+            carta.style.textAlign = alineacionAnterior;
+            carta.style.color = colorAnterior;
+
+            textoInterior.style.color = colorTextoAnterior;
+            textoInterior.style.fontSize = tamanoTextoAnterior;
+
+            const enlace = document.createElement('a');
             enlace.download = 'Mi_Pinguicarta.png';
             enlace.href = canvas.toDataURL('image/png');
-            enlace.click(); // Simulamos que el usuario hizo clic
+            enlace.click();
         });
     }
 
-    // --- PDF MULTI-PÁGINA ---
+    // --- PDF MULTI-PÁGINA CON MISMO DISEÑO EN CADA PÁGINA ---
     function descargarPDF() {
         const { jsPDF } = window.jspdf;
         const doc = new jsPDF();
-        let t = document.getElementById("textoCarta").value;
+        const t = document.getElementById("textoCarta").value;
+
         const tLimpio = t.replace(/([\u2700-\u27BF]|[\uE000-\uF8FF]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|[\u2011-\u26FF]|\uD83E[\uDD10-\uDDFF])/g, '');
 
         function decoracion(p) {
             p.setDrawColor(255, 111, 176);
             p.setLineWidth(2);
-            p.rect(10, 10, 190, 277); 
+            p.rect(10, 10, 190, 277);
 
             p.setDrawColor(220, 220, 220);
             p.setLineWidth(0.5);
-            p.rect(13, 13, 184, 271) 
-            
+            p.rect(13, 13, 184, 271);
+
             p.setFont("helvetica", "bold");
             p.setFontSize(20);
-            p.text("Pinguicarta", 105, 25, { align: "center" });
+            p.setTextColor(255, 111, 176);
+            p.text("Pingüicarta", 105, 24, { align: "center" });
+
+            p.setFont("helvetica", "normal");
+            p.setFontSize(12);
+            p.text("♥", 105, 31, { align: "center" });
+
+            p.setFont("helvetica", "normal");
+            p.setFontSize(10);
+            p.setTextColor(150, 150, 150);
+            p.text("Enviado con amor desde el Polo Norte virtual", 105, 281, { align: "center" });
         }
 
-        decoracion(doc);
         doc.setFont("times", "italic");
         doc.setFontSize(14);
-        
-        const lineas = doc.splitTextToSize(tLimpio, 160);
-        let y = 45;
+        doc.setTextColor(50, 50, 50);
 
-        lineas.forEach(l => {
-            if(y > 260) { doc.addPage(); decoracion(doc); y = 40; doc.setFont("times", "italic"); }
-            doc.text(l, 25, y);
-            y += 8;
+        decoracion(doc);
+
+        doc.setFont("times", "italic");
+        doc.setFontSize(14);
+        doc.setTextColor(50, 50, 50);
+
+        const anchoTexto = 162;
+        const margenIzquierdo = 24;
+        const inicioY = 44;
+        const limiteInferiorY = 264;
+        const altoLinea = 8;
+
+        const lineas = doc.splitTextToSize(tLimpio, anchoTexto);
+        let y = inicioY;
+
+        lineas.forEach((linea) => {
+            if (y > limiteInferiorY) {
+                doc.addPage();
+                decoracion(doc);
+                doc.setFont("times", "italic");
+                doc.setFontSize(14);
+                doc.setTextColor(50, 50, 50);
+                y = inicioY;
+            }
+            doc.text(linea, margenIzquierdo, y);
+            y += altoLinea;
         });
 
-        doc.setFont("helvetica", "normal");
-        doc.setFontSize(10);
-        doc.setTextColor(150);
-        doc.text("Enviado con amor desde el Polo Norte virtual", 105, 282, { align: "center" });
-        
         doc.save("Mi_Pinguicarta_Romantica.pdf");
     }
 </script>
 
 </body>
 </html>
+```[cite: 5, 6, 7, 8]
