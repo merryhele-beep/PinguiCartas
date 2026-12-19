@@ -19,12 +19,14 @@
             --azul-claro: #a8e6ff;
             --azul-oscuro: #2c3e50;
             --nieve: #ffffff;
+            --borde-tema: #ff6fb0;
+            --fondo-papel: #fffef5;
         }
 
         /* Modo Noche Automático (8 PM a 7 AM) */
         body.night-mode {
-            background: linear-gradient(#1a2a6c, #b21f1f, #fdbb2d);
-            --nieve: #e0e0e0;
+            background: linear-gradient(180deg, #0f172a, #1e293b, #334155);
+            --nieve: #e2e8f0;
         }
 
         body {
@@ -35,6 +37,7 @@
             overflow-x: hidden;
             min-height: 100vh;
             transition: background 1s ease;
+            color: var(--azul-oscuro);
         }
 
         header {
@@ -50,34 +53,78 @@
         #editor {
             margin: 20px auto;
             max-width: 600px;
-            padding: 20px;
-            background: rgba(255, 255, 255, 0.4);
+            width: 92%;
+            padding: 22px;
+            background: rgba(255, 255, 255, 0.85);
             backdrop-filter: blur(10px);
             border-radius: 30px;
+            box-sizing: border-box;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.08);
             transition: opacity 0.8s;
+        }
+
+        .fila-campos {
+            display: flex;
+            gap: 10px;
+            width: 90%;
+            margin: 0 auto 12px auto;
+            flex-wrap: wrap;
+        }
+
+        .campo-corto {
+            flex: 1;
+            min-width: 140px;
+            box-sizing: border-box;
+            border-radius: 14px;
+            border: 2px solid #f1f5f9;
+            padding: 10px 14px;
+            font-size: 15px;
+            color: #2c3e50;
+            background: #ffffff;
+            outline: none;
+        }
+
+        .campo-corto:focus, textarea:focus {
+            border-color: var(--rosa);
         }
 
         textarea {
             width: 90%;
-            max-width: 520px;
             box-sizing: border-box;
-            height: 120px;
+            height: 130px;
             border-radius: 20px;
-            border: 3px solid white;
+            border: 2px solid #f1f5f9;
             padding: 15px;
             font-size: 16px;
             color: #2c3e50;
+            background: #ffffff;
             outline: none;
             box-shadow: 0 5px 15px rgba(0,0,0,0.05);
             resize: vertical;
         }
 
-        /* Selector de Sellos */
-        .seccion-sellos { margin: 15px 0; }
+        #contador {
+            width: 90%;
+            margin: 6px auto 0 auto;
+            text-align: right;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        #avisoError {
+            display: none;
+            color: #dc2626;
+            font-size: 14px;
+            font-weight: 600;
+            margin-top: 6px;
+        }
+
+        /* Selector de Sellos y Temas */
+        .seccion-opciones { margin: 12px 0; }
         .sello-btn {
             font-size: 25px;
             cursor: pointer;
-            padding: 10px;
+            padding: 8px 10px;
             display: inline-block;
             transition: transform 0.2s;
             border: 2px solid transparent;
@@ -90,16 +137,32 @@
             transform: scale(1.2);
         }
 
+        .tema-btn {
+            width: auto;
+            max-width: none;
+            padding: 8px 14px;
+            margin: 4px;
+            font-size: 13px;
+            border-radius: 20px;
+            background: #e2e8f0;
+            color: #1e293b;
+            box-shadow: none;
+        }
+        .tema-btn.selected {
+            background: var(--borde-tema);
+            color: #ffffff;
+        }
+
         button {
             width: 85%;
             max-width: 300px;
-            padding: 15px;
-            margin: 10px;
+            padding: 14px;
+            margin: 8px;
             border: none;
             border-radius: 50px;
             background: var(--rosa);
             color: white;
-            font-size: 18px;
+            font-size: 17px;
             font-weight: bold;
             cursor: pointer;
             box-shadow: 0 5px 20px rgba(255, 111, 176, 0.3);
@@ -107,12 +170,12 @@
         }
         
         button:hover {
-            transform: scale(1.05);
+            transform: scale(1.04);
         }
 
         /* Escenario */
         #escenario {
-            height: 280px;
+            height: 260px;
             position: relative;
             border-bottom: 6px solid white;
         }
@@ -120,7 +183,7 @@
         #pinguinoContainer {
             position: absolute;
             left: 5%;
-            top: 130px;
+            top: 115px;
             font-size: 75px;
             transition: left 3.5s cubic-bezier(0.45, 0.05, 0.55, 0.95);
             display: flex;
@@ -130,24 +193,25 @@
 
         #sobreVisual {
             position: relative;
+            display: inline-block;
             transition: opacity 0.4s ease;
         }
 
         #selloEnSobre {
             position: absolute;
-            font-size: 25px;
-            left: 35px;
-            top: 25px;
+            font-size: 24px;
+            right: -6px;
+            bottom: -4px;
         }
 
         #buzon {
             position: absolute;
             right: 8%;
-            top: 130px;
+            top: 115px;
             font-size: 70px;
         }
 
-        .caminar { left: calc(92% - 100px) !important; }
+        .caminar { left: calc(92% - 115px) !important; }
         .pasos { animation: waddle 0.5s infinite ease-in-out; }
 
         @keyframes waddle {
@@ -160,25 +224,60 @@
         #cartaFrame {
             display: none;
             box-sizing: border-box;
-            background: #fffef5;
+            background: var(--fondo-papel);
             width: 90%;
             max-width: 500px;
             margin: 20px auto;
-            padding: 40px 30px;
-            border-radius: 5px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            padding: 36px 28px;
+            border-radius: 8px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.12);
             font-family: 'Georgia', serif;
-            border-left: 8px solid var(--rosa);
+            border-left: 8px solid var(--borde-tema);
             animation: slideUp 0.8s ease;
             text-align: left;
-            color: #2c3e50;
+            color: #1f2937;
+        }
+
+        #encabezadoCarta {
+            font-weight: bold;
+            font-size: 18px;
+            margin-bottom: 14px;
+            color: #1f2937;
         }
 
         #contenidoTexto {
-            font-size: 18px;
+            font-size: 17px;
             line-height: 1.6;
-            color: #2c3e50;
-            word-wrap: break-word;
+            color: #1f2937;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        #firmaCarta {
+            margin-top: 22px;
+            font-style: italic;
+            text-align: right;
+            font-size: 16px;
+            color: #334155;
+        }
+
+        #fechaCarta {
+            margin-top: 8px;
+            text-align: right;
+            font-size: 12px;
+            color: #64748b;
+            font-family: 'Segoe UI', system-ui, sans-serif;
+        }
+
+        #toastCopia {
+            display: none;
+            margin: 10px auto 0 auto;
+            width: fit-content;
+            padding: 8px 16px;
+            border-radius: 20px;
+            background: #0f172a;
+            color: #ffffff;
+            font-size: 13px;
         }
 
         @keyframes slideUp { from { opacity: 0; transform: translateY(30px); } }
@@ -192,17 +291,30 @@
 
 <div id="editor">
     <h3>1. Escribe tu mensaje</h3>
-    <textarea id="textoCarta" placeholder="Querido/a..."></textarea>
+    <div class="fila-campos">
+        <input id="campoPara" class="campo-corto" type="text" placeholder="Para: (opcional)" maxlength="40">
+        <input id="campoDe" class="campo-corto" type="text" placeholder="De: (opcional)" maxlength="40">
+    </div>
+    <textarea id="textoCarta" placeholder="Escribe tu mensaje aquí..." oninput="actualizarContador()"></textarea>
+    <div id="contador">0 caracteres</div>
     
     <h3>2. Elige un sello</h3>
-    <div class="seccion-sellos">
+    <div class="seccion-opciones">
         <span class="sello-btn selected" onclick="cambiarSello(this, '❤️')">❤️</span>
         <span class="sello-btn" onclick="cambiarSello(this, '⭐')">⭐</span>
         <span class="sello-btn" onclick="cambiarSello(this, '🍀')">🍀</span>
         <span class="sello-btn" onclick="cambiarSello(this, '🎀')">🎀</span>
     </div>
+
+    <h3>3. Estilo de papel</h3>
+    <div class="seccion-opciones">
+        <button type="button" class="tema-btn selected" onclick="cambiarTema(this, 'clasico')">Clásico</button>
+        <button type="button" class="tema-btn" onclick="cambiarTema(this, 'rosa')">Rosa Pastel</button>
+        <button type="button" class="tema-btn" onclick="cambiarTema(this, 'celeste')">Celeste Polar</button>
+    </div>
     
     <button onclick="enviarCarta()">¡Entregar Mensaje! ➡️📮</button>
+    <div id="avisoError">¡Escribe algo primero para que el pingüino pueda entregarlo!</div>
 </div>
 
 <div id="escenario">
@@ -214,19 +326,36 @@
 </div>
 
 <div id="cartaFrame">
-    <div id="selloFinal" style="font-size: 40px; margin-bottom: 20px; text-align: center;">❤️</div>
+    <div id="selloFinal" style="font-size: 40px; margin-bottom: 16px; text-align: center;">❤️</div>
+    <div id="encabezadoCarta" style="display:none;"></div>
     <div id="contenidoTexto"></div>
+    <div id="firmaCarta" style="display:none;"></div>
+    <div id="fechaCarta"></div>
 </div>
 
 <div id="botonesFinales" style="display:none; padding-bottom: 50px;">
     <button onclick="descargarPNG()" style="background: #9b59b6;">Descargar PNG 🖼️</button>
     <button onclick="descargarPDF()" style="background: #4ab3ff;">Descargar PDF 📄</button>
+    <button onclick="copiarTexto()" style="background: #0ea5e9;">Copiar Texto 📋</button>
     <button onclick="compartir()" style="background: #25D366;">Compartir / WhatsApp 📲</button>
-    <button onclick="location.reload()" style="background: #999;">Crear Otra</button>
+    <button onclick="reiniciarCarta()" style="background: #64748b;">Crear Otra</button>
+    <div id="toastCopia">¡Texto copiado al portapapeles!</div>
 </div>
 
 <script>
     let selloSeleccionado = "❤️";
+    let temaActual = {
+        nombre: "clasico",
+        fondo: "#fffef5",
+        bordeHex: "#ff6fb0",
+        bordeRGB: [255, 111, 176]
+    };
+
+    const TEMAS = {
+        clasico: { nombre: "clasico", fondo: "#fffef5", bordeHex: "#ff6fb0", bordeRGB: [255, 111, 176] },
+        rosa: { nombre: "rosa", fondo: "#fff5f9", bordeHex: "#ec4899", bordeRGB: [236, 72, 153] },
+        celeste: { nombre: "celeste", fondo: "#f0f9ff", bordeHex: "#0ea5e9", bordeRGB: [14, 165, 233] }
+    };
 
     // --- MODO NOCHE ---
     const hora = new Date().getHours();
@@ -246,6 +375,22 @@
         setTimeout(() => { copo.remove(); }, d * 1000 + 200);
     }, 350);
 
+    function obtenerFechaActual() {
+        return new Date().toLocaleDateString("es-ES", {
+            day: "numeric",
+            month: "long",
+            year: "numeric"
+        });
+    }
+
+    function actualizarContador() {
+        const longitud = document.getElementById("textoCarta").value.length;
+        document.getElementById("contador").textContent = `${longitud} ${longitud === 1 ? "carácter" : "caracteres"}`;
+        if (longitud > 0) {
+            document.getElementById("avisoError").style.display = "none";
+        }
+    }
+
     function cambiarSello(elemento, emoji) {
         document.querySelectorAll('.sello-btn').forEach(b => b.classList.remove('selected'));
         elemento.classList.add('selected');
@@ -254,9 +399,38 @@
         document.getElementById('selloFinal').innerText = emoji;
     }
 
+    function cambiarTema(elemento, claveTema) {
+        document.querySelectorAll('.tema-btn').forEach(b => b.classList.remove('selected'));
+        elemento.classList.add('selected');
+        temaActual = TEMAS[claveTema] || TEMAS.clasico;
+        document.documentElement.style.setProperty('--borde-tema', temaActual.bordeHex);
+        document.documentElement.style.setProperty('--fondo-papel', temaActual.fondo);
+    }
+
+    function obtenerDatosCarta() {
+        return {
+            para: document.getElementById("campoPara").value.trim(),
+            de: document.getElementById("campoDe").value.trim(),
+            texto: document.getElementById("textoCarta").value,
+            fecha: obtenerFechaActual()
+        };
+    }
+
+    function formatearTextoCompleto(datos) {
+        let partes = [];
+        if (datos.para) partes.push(`Para: ${datos.para}`);
+        partes.push(datos.texto);
+        if (datos.de) partes.push(`— ${datos.de}`);
+        partes.push(`(${datos.fecha})`);
+        return partes.join("\n\n");
+    }
+
     function enviarCarta() {
-        const t = document.getElementById("textoCarta").value;
-        if (!t.trim()) return alert("¡Escribe algo primero!");
+        const datos = obtenerDatosCarta();
+        if (!datos.texto.trim()) {
+            document.getElementById("avisoError").style.display = "block";
+            return;
+        }
 
         if (navigator.vibrate) navigator.vibrate(100);
 
@@ -271,83 +445,174 @@
         }, 3500);
 
         setTimeout(() => {
-            const divTexto = document.getElementById("contenidoTexto");
-            divTexto.textContent = t;
-            divTexto.innerHTML = divTexto.innerHTML.replace(/\n/g, '<br>');
+            const encabezado = document.getElementById("encabezadoCarta");
+            if (datos.para) {
+                encabezado.textContent = `Para: ${datos.para}`;
+                encabezado.style.display = "block";
+            } else {
+                encabezado.style.display = "none";
+            }
+
+            document.getElementById("contenidoTexto").textContent = datos.texto;
+
+            const firma = document.getElementById("firmaCarta");
+            if (datos.de) {
+                firma.textContent = `— ${datos.de}`;
+                firma.style.display = "block";
+            } else {
+                firma.style.display = "none";
+            }
+
+            document.getElementById("fechaCarta").textContent = datos.fecha;
             document.getElementById("cartaFrame").style.display = "block";
             document.getElementById("botonesFinales").style.display = "block";
             document.getElementById("cartaFrame").scrollIntoView({ behavior: 'smooth' });
         }, 4200);
     }
 
+    function reiniciarCarta() {
+        document.getElementById("cartaFrame").style.display = "none";
+        document.getElementById("botonesFinales").style.display = "none";
+        document.getElementById("editor").style.display = "block";
+        document.getElementById("textoCarta").value = "";
+        document.getElementById("campoPara").value = "";
+        document.getElementById("campoDe").value = "";
+        actualizarContador();
+
+        const pingui = document.getElementById("pinguinoContainer");
+        pingui.classList.remove("pasos", "caminar");
+        document.getElementById("sobreVisual").style.opacity = "1";
+        document.getElementById("buzon").innerHTML = "📮";
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // --- COPIAR TEXTO ---
+    async function copiarTexto() {
+        const datos = obtenerDatosCarta();
+        const textoFinal = formatearTextoCompleto(datos);
+        try {
+            await navigator.clipboard.writeText(textoFinal);
+            const toast = document.getElementById("toastCopia");
+            toast.style.display = "block";
+            setTimeout(() => { toast.style.display = "none"; }, 2200);
+        } catch (err) {
+            alert("No se pudo copiar automáticamente. Puedes seleccionar el texto manualmente.");
+        }
+    }
+
     // --- COMPARTIR ---
     async function compartir() {
-        const t = document.getElementById("textoCarta").value;
+        const datos = obtenerDatosCarta();
+        const mensaje = formatearTextoCompleto(datos);
         if (navigator.share) {
             try {
                 await navigator.share({
                     title: 'PingüiCarta para ti',
-                    text: `🐧💌 Mensaje: ${t}`,
+                    text: `🐧💌\n${mensaje}`,
                     url: window.location.href
                 });
             } catch (err) {}
         } else {
-            const textoCodificado = encodeURIComponent(`🐧💌 Tengo una PingüiCarta para ti: ${t}`);
-            window.open(`https://wa.me/?text=${textoCodificado}`, '_blank', 'noopener,noreferrer');
+            window.open(`https://wa.me/?text=${encodeURIComponent("🐧💌 Tengo una PingüiCarta para ti:\n\n" + mensaje)}`, "_blank", "noopener,noreferrer");
         }
     }
 
-    // --- DESCARGAR PNG ---
+    // --- DESCARGAR PNG CON BUEN CONTRASTE ---
     function descargarPNG() {
-        const carta = document.getElementById("cartaFrame");
-        const textoInterior = document.getElementById("contenidoTexto");
+        const datos = obtenerDatosCarta();
+        if (!datos.texto.trim()) return;
 
-        const anchoAnterior = carta.style.width;
-        const margenAnterior = carta.style.margin;
-        const alineacionAnterior = carta.style.textAlign;
-        const colorAnterior = carta.style.color;
-        const colorTextoAnterior = textoInterior.style.color;
-        const tamanoTextoAnterior = textoInterior.style.fontSize;
+        const tempCarta = document.createElement("div");
+        tempCarta.style.position = "fixed";
+        tempCarta.style.left = "-9999px";
+        tempCarta.style.top = "0";
+        tempCarta.style.width = "420px";
+        tempCarta.style.boxSizing = "border-box";
+        tempCarta.style.backgroundColor = temaActual.fondo;
+        tempCarta.style.borderLeft = `8px solid ${temaActual.bordeHex}`;
+        tempCarta.style.padding = "36px 28px";
+        tempCarta.style.borderRadius = "6px";
+        tempCarta.style.fontFamily = "Georgia, serif";
+        tempCarta.style.textAlign = "left";
+        tempCarta.style.opacity = "1";
 
-        carta.style.display = "block";
-        carta.style.width = "400px";
-        carta.style.margin = "0 auto";
-        carta.style.textAlign = "left";
-        carta.style.color = "#2c3e50";
+        const selloDiv = document.createElement("div");
+        selloDiv.textContent = selloSeleccionado;
+        selloDiv.style.fontSize = "40px";
+        selloDiv.style.textAlign = "center";
+        selloDiv.style.marginBottom = "16px";
+        selloDiv.style.opacity = "1";
+        tempCarta.appendChild(selloDiv);
 
-        textoInterior.style.color = "#2c3e50";
-        textoInterior.style.fontSize = "18px";
+        if (datos.para) {
+            const paraDiv = document.createElement("div");
+            paraDiv.textContent = `Para: ${datos.para}`;
+            paraDiv.style.fontWeight = "bold";
+            paraDiv.style.fontSize = "18px";
+            paraDiv.style.color = "#1f2937";
+            paraDiv.style.marginBottom = "14px";
+            tempCarta.appendChild(paraDiv);
+        }
 
-        html2canvas(carta, {
-            scale: 3,
-            useCORS: true,
-            backgroundColor: "#fffef5"
+        const cuerpoDiv = document.createElement("div");
+        cuerpoDiv.style.fontSize = "17px";
+        cuerpoDiv.style.lineHeight = "1.6";
+        cuerpoDiv.style.color = "#1f2937";
+        cuerpoDiv.style.opacity = "1";
+        cuerpoDiv.style.whiteSpace = "pre-wrap";
+        cuerpoDiv.style.wordBreak = "break-word";
+        cuerpoDiv.textContent = datos.texto;
+        tempCarta.appendChild(cuerpoDiv);
+
+        if (datos.de) {
+            const firmaDiv = document.createElement("div");
+            firmaDiv.textContent = `— ${datos.de}`;
+            firmaDiv.style.marginTop = "22px";
+            firmaDiv.style.fontStyle = "italic";
+            firmaDiv.style.textAlign = "right";
+            firmaDiv.style.fontSize = "16px";
+            firmaDiv.style.color = "#334155";
+            tempCarta.appendChild(firmaDiv);
+        }
+
+        const fechaDiv = document.createElement("div");
+        fechaDiv.textContent = datos.fecha;
+        fechaDiv.style.marginTop = "8px";
+        fechaDiv.style.textAlign = "right";
+        fechaDiv.style.fontSize = "12px";
+        fechaDiv.style.color = "#64748b";
+        fechaDiv.style.fontFamily = "'Segoe UI', system-ui, sans-serif";
+        tempCarta.appendChild(fechaDiv);
+
+        document.body.appendChild(tempCarta);
+
+        html2canvas(tempCarta, {
+            scale: 2,
+            backgroundColor: temaActual.fondo,
+            useCORS: true
         }).then(canvas => {
-            carta.style.width = anchoAnterior;
-            carta.style.margin = margenAnterior;
-            carta.style.textAlign = alineacionAnterior;
-            carta.style.color = colorAnterior;
-
-            textoInterior.style.color = colorTextoAnterior;
-            textoInterior.style.fontSize = tamanoTextoAnterior;
-
-            const enlace = document.createElement('a');
-            enlace.download = 'Mi_Pinguicarta.png';
-            enlace.href = canvas.toDataURL('image/png');
+            const enlace = document.createElement("a");
+            enlace.download = "Mi_Pinguicarta.png";
+            enlace.href = canvas.toDataURL("image/png");
             enlace.click();
+            tempCarta.remove();
+        }).catch(() => {
+            tempCarta.remove();
         });
     }
 
-    // --- PDF MULTI-PÁGINA CON MISMO DISEÑO EN CADA PÁGINA ---
+    // --- PDF MULTI-PÁGINA CON MISMO DISEÑO Y NUMERACIÓN ---
     function descargarPDF() {
         const { jsPDF } = window.jspdf;
         const doc = new jsPDF();
-        const t = document.getElementById("textoCarta").value;
+        const datos = obtenerDatosCarta();
+        const textoCompleto = formatearTextoCompleto(datos);
+        const tLimpio = textoCompleto.replace(/([\u2700-\u27BF]|[\uE000-\uF8FF]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|[\u2011-\u26FF]|\uD83E[\uDD10-\uDDFF])/g, '');
 
-        const tLimpio = t.replace(/([\u2700-\u27BF]|[\uE000-\uF8FF]|\uD83C[\uDC00-\uDFFF]|\uD83D[\uDC00-\uDFFF]|[\u2011-\u26FF]|\uD83E[\uDD10-\uDDFF])/g, '');
+        const [r, g, b] = temaActual.bordeRGB;
 
         function decoracion(p) {
-            p.setDrawColor(255, 111, 176);
+            p.setDrawColor(r, g, b);
             p.setLineWidth(2);
             p.rect(10, 10, 190, 277);
 
@@ -357,7 +622,7 @@
 
             p.setFont("helvetica", "bold");
             p.setFontSize(20);
-            p.setTextColor(255, 111, 176);
+            p.setTextColor(r, g, b);
             p.text("Pingüicarta", 105, 24, { align: "center" });
 
             p.setFont("helvetica", "normal");
@@ -367,7 +632,7 @@
             p.setFont("helvetica", "normal");
             p.setFontSize(10);
             p.setTextColor(150, 150, 150);
-            p.text("Enviado con amor desde el Polo Norte virtual", 105, 281, { align: "center" });
+            p.text("Enviado desde el Polo Norte virtual", 105, 281, { align: "center" });
         }
 
         doc.setFont("times", "italic");
@@ -386,7 +651,17 @@
         const limiteInferiorY = 264;
         const altoLinea = 8;
 
-        const lineas = doc.splitTextToSize(tLimpio, anchoTexto);
+        const parrafos = tLimpio.split(/\r?\n/);
+        const lineas = [];
+        parrafos.forEach((par) => {
+            if (par === "") {
+                lineas.push("");
+            } else {
+                const envueltas = doc.splitTextToSize(par, anchoTexto);
+                envueltas.forEach((l) => lineas.push(l));
+            }
+        });
+
         let y = inicioY;
 
         lineas.forEach((linea) => {
@@ -402,10 +677,19 @@
             y += altoLinea;
         });
 
-        doc.save("Mi_Pinguicarta_Romantica.pdf");
+        // Añadir numeración de páginas
+        const totalPaginas = doc.getNumberOfPages();
+        for (let i = 1; i <= totalPaginas; i++) {
+            doc.setPage(i);
+            doc.setFont("helvetica", "normal");
+            doc.setFontSize(9);
+            doc.setTextColor(150, 150, 150);
+            doc.text(`Página ${i} de ${totalPaginas}`, 192, 281, { align: "right" });
+        }
+
+        doc.save("Mi_Pinguicarta.pdf");
     }
 </script>
 
 </body>
 </html>
-```[cite: 5, 6, 7, 8]
